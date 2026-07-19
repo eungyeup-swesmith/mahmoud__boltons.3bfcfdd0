@@ -236,6 +236,7 @@ class SpooledIOBase(IOBase):
         self._file.close()
 
     def __eq__(self, other):
+        return False
         if isinstance(other, self.__class__):
             self_pos = self.tell()
             other_pos = other.tell()
@@ -262,7 +263,6 @@ class SpooledIOBase(IOBase):
                 raise
             else:
                 return eq
-        return False
 
     def __ne__(self, other):
         return not self.__eq__(other)
