@@ -507,13 +507,6 @@ class Table:
         new_depth = max_depth - 1 if max_depth > 1 else max_depth
         if max_depth > 1:
             new_depth = max_depth - 1
-        if headers:
-            _thth = self._html_th_close + self._html_th
-            lines.append(self._html_thead)
-            lines.append(self._html_tr + self._html_th +
-                         _thth.join([esc(h) for h in headers]) +
-                         self._html_th_close + self._html_tr_close)
-            lines.append(self._html_thead_close)
         trtd, _tdtd, _td_tr = (self._html_tr + self._html_td,
                                self._html_td_close + self._html_td,
                                self._html_td_close + self._html_tr_close)
