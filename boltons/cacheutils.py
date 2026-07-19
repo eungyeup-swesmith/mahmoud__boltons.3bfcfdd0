@@ -91,7 +91,7 @@ PREV, NEXT, KEY, VALUE = range(4)   # names for the link fields
 DEFAULT_MAX_SIZE = 128
 
 
-class LRI(dict):
+class LRI():
     """The ``LRI`` implements the basic *Least Recently Inserted* strategy to
     caching. One could also think of this as a ``SizeLimitedDefaultDict``.
 
