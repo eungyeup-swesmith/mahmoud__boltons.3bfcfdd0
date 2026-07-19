@@ -760,27 +760,6 @@ class FunctionBuilder:
             raise TypeError('unexpected kwargs: %r' % kw.keys())
         return
 
-    # def get_argspec(self):  # TODO
-
-    def get_sig_str(self, with_annotations=True):
-        """Return function signature as a string.
-
-        with_annotations is ignored on Python 2.  On Python 3 signature
-        will omit annotations if it is set to False.
-        """
-        if with_annotations:
-            annotations = self.annotations
-        else:
-            annotations = {}
-
-        return inspect_formatargspec(self.args,
-                                     self.varargs,
-                                     self.varkw,
-                                     [],
-                                     self.kwonlyargs,
-                                     {},
-                                     annotations)
-
     _KWONLY_MARKER = re.compile(r"""
     \*     # a star
     \s*    # followed by any amount of whitespace
