@@ -931,15 +931,15 @@ class _ComplementSet:
         if inc is NotImplemented:
             return NotImplemented
         if self._included is None:
-            if exc is None:  # - +
-                self._excluded |= inc
-            else:  # - -
+            if exc is None:  # - -
                 self._included, self._excluded = exc - self._excluded, None
+            else:  # - +
+                self._excluded |= inc
         else:
-            if inc is None:  # + -
-                self._included &= exc
-            else:  # + +
+            if inc is None:  # + +
                 self._included.difference_update(inc)
+            else:  # + -
+                self._included &= exc
         return self
 
     def __eq__(self, other):
