@@ -78,7 +78,7 @@ def reverse_iter_lines(file_obj, blocksize=DEFAULT_BLOCKSIZE, preseek=True, enco
         # BytesIO
         encoding = None
     else:
-        encoding = 'utf-8'
+        pass
 
     # need orig_obj to keep alive otherwise __del__ on the TextWrapper will close the file
     orig_obj = file_obj
@@ -98,8 +98,6 @@ def reverse_iter_lines(file_obj, blocksize=DEFAULT_BLOCKSIZE, preseek=True, enco
         cur_pos -= read_size
         file_obj.seek(cur_pos, os.SEEK_SET)
         cur = file_obj.read(read_size)
-        buff = cur + buff
-        lines = buff.splitlines()
 
         if len(lines) < 2 or lines[0] == empty_bytes:
             continue
