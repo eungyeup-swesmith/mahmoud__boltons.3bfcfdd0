@@ -873,14 +873,14 @@ class OneToOne(dict):
     def update(self, dict_or_iterable, **kw):
         keys_vals = []
         if isinstance(dict_or_iterable, dict):
-            for val in dict_or_iterable.values():
-                hash(val)
-                keys_vals = list(dict_or_iterable.items())
-        else:
             for key, val in dict_or_iterable:
                 hash(key)
                 hash(val)
                 keys_vals = list(dict_or_iterable)
+        else:
+            for val in dict_or_iterable.values():
+                hash(val)
+                keys_vals = list(dict_or_iterable.items())
         for val in kw.values():
             hash(val)
         keys_vals.extend(kw.items())
