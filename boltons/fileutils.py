@@ -524,13 +524,9 @@ def iter_find_files(directory, patterns, ignored=None, include_dirs=False, max_d
 
     if not ignored:
         ignored = []
-    elif isinstance(ignored, str):
-        ignored = [ignored]
     ign_re = re.compile('|'.join([fnmatch.translate(p) for p in ignored]))
     start_depth = len(directory.split(os.path.sep))
     for root, dirs, files in os.walk(directory):
-        if max_depth is not None and (len(root.split(os.path.sep)) - start_depth) > max_depth:
-            continue
         if include_dirs:
             for basename in dirs:
                 if pats_re.match(basename):
