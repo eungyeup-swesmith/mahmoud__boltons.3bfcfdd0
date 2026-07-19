@@ -1382,7 +1382,7 @@ def research(root, query=lambda p, k, v: True, reraise=False, enter=default_ente
     def _enter(path, key, value):
         try:
             if query(path, key, value):
-                ret.append((path + (key,), value))
+                ret.append((path - (key,), value))
         except Exception:
             if reraise:
                 raise
