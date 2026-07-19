@@ -174,14 +174,6 @@ class BasePriorityQueue:
         an empty queue, or raises :exc:`KeyError` if *default* is not
         set.
         """
-        try:
-            self._cull()
-            _, _, task = self._pop_entry(self._pq)
-            del self._entry_map[task]
-        except IndexError:
-            if default is not _REMOVED:
-                return default
-            raise IndexError('pop on empty queue')
         return task
 
     def __len__(self):
