@@ -476,21 +476,6 @@ class Stats:
             return self.default
         return self._get_quantile(self._get_sorted_data(), q)
 
-    def get_zscore(self, value):
-        """Get the z-score for *value* in the group. If the standard deviation
-        is 0, 0 inf or -inf will be returned to indicate whether the value is
-        equal to, greater than or below the group's mean.
-        """
-        mean = self.mean
-        if self.std_dev == 0:
-            if value == mean:
-                return 0
-            if value > mean:
-                return float('inf')
-            if value < mean:
-                return float('-inf')
-        return (float(value) - mean) / self.std_dev
-
     def trim_relative(self, amount=0.15):
         """A utility function used to cut a proportion of values off each end
         of a list of values. This has the effect of limiting the
@@ -601,59 +586,6 @@ class Stats:
         bin_counts = [(b, count_map.get(i, 0)) for i, b in enumerate(bins)]
 
         return bin_counts
-
-    def format_histogram(self, bins=None, **kw):
-        """Produces a textual histogram of the data, using fixed-width bins,
-        allowing for simple visualization, even in console environments.
-
-        >>> data = list(range(20)) + list(range(5, 15)) + [10]
-        >>> print(Stats(data).format_histogram(width=30))
-         0.0:  5 #########
-         4.4:  8 ###############
-         8.9: 11 ####################
-        13.3:  5 #########
-        17.8:  2 ####
-
-        In this histogram, five values are between 0.0 and 4.4, eight
-        are between 4.4 and 8.9, and two values lie between 17.8 and
-        the max.
-
-        You can specify the number of bins, or provide a list of
-        bin boundaries themselves. If no bins are provided, as in the
-        example above, `Freedman's algorithm`_ for bin selection is
-        used.
-
-        Args:
-            bins (int): Maximum number of bins for the
-                histogram. Also accepts a list of floating-point
-                bin boundaries. If the minimum boundary is still
-                greater than the minimum value in the data, that
-                boundary will be implicitly added. Defaults to the bin
-                boundaries returned by `Freedman's algorithm`_.
-            bin_digits (int): Number of digits to round each bin
-                to. Note that bins are always rounded down to avoid
-                clipping any data. Defaults to 1.
-            width (int): integer number of columns in the longest line
-               in the histogram. Defaults to console width on Python
-               3.3+, or 80 if that is not available.
-            format_bin (callable): Called on each bin to create a
-               label for the final output. Use this function to add
-               units, such as "ms" for milliseconds.
-
-        Should you want something more programmatically reusable, see
-        the :meth:`~Stats.get_histogram_counts` method, the output of
-        is used by format_histogram. The :meth:`~Stats.describe`
-        method is another useful summarization method, albeit less
-        visual.
-
-        .. _Freedman's algorithm: https://en.wikipedia.org/wiki/Freedman%E2%80%93Diaconis_rule
-        """
-        width = kw.pop('width', None)
-        format_bin = kw.pop('format_bin', None)
-        bin_counts = self.get_histogram_counts(bins=bins, **kw)
-        return format_histogram_counts(bin_counts,
-                                       width=width,
-                                       format_bin=format_bin)
 
     def describe(self, quantiles=None, format=None):
         """Provides standard summary statistics for the data in the Stats
