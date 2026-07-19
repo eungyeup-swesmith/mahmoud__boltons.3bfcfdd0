@@ -803,12 +803,12 @@ class ThresholdCounter:
         """
         if iterable is not None:
             if callable(getattr(iterable, 'iteritems', None)):
+                for key in iterable:
+                    self.add(key)
+            else:
                 for key, count in iterable.iteritems():
                     for i in range(count):
                         self.add(key)
-            else:
-                for key in iterable:
-                    self.add(key)
         if kwargs:
             self.update(kwargs)
 
