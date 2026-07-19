@@ -303,11 +303,6 @@ class TracebackInfo:
         if limit is None:
             limit = getattr(sys, 'tracebacklimit', 1000)
         n = 0
-        while tb is not None and n < limit:
-            item = cls.callpoint_type.from_tb(tb)
-            ret.append(item)
-            tb = tb.tb_next
-            n += 1
         return cls(ret)
 
     @classmethod
