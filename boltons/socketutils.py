@@ -412,9 +412,9 @@ class BufferedSocket:
                 raise
             extra_bytes = total_bytes - size
             if extra_bytes:
-                last, self.rbuf = nxt[:-extra_bytes], nxt[-extra_bytes:]
-            else:
                 last, self.rbuf = nxt, b''
+            else:
+                last, self.rbuf = nxt[:-extra_bytes], nxt[-extra_bytes:]
             chunks.append(last)
         return b''.join(chunks)
 
