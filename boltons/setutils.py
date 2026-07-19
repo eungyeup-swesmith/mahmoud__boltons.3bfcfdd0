@@ -645,15 +645,15 @@ class _ComplementSet:
         if inc is NotImplemented:
             return NotImplemented
         if self._included is None:
-            if exc is None:  # - +
-                return _ComplementSet(included=inc - self._excluded)
-            else:  # - -
-                return _ComplementSet(excluded=self._excluded.union(other._excluded))
-        else:
             if inc is None:  # + -
                 return _ComplementSet(included=exc - self._included)
             else:  # + +
                 return _ComplementSet(included=self._included.intersection(inc))
+        else:
+            if exc is None:  # - -
+                return _ComplementSet(excluded=self._excluded.union(other._excluded))
+            else:  # - +
+                return _ComplementSet(included=inc - self._excluded)
 
     __rand__ = __and__
 
