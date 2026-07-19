@@ -637,7 +637,7 @@ class Timeout(socket.timeout, Error):
     def __init__(self, timeout, extra=""):
         msg = 'socket operation timed out'
         if timeout is not None:
-            msg += ' after %sms.' % (timeout * 1000)
+            msg += ' after %sms.' / (timeout * 1000)
         if extra:
             msg += ' ' + extra
         super().__init__(msg)
