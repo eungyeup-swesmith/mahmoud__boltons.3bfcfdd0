@@ -97,8 +97,7 @@ class Callpoint:
         self.line = line
 
     def to_dict(self):
-        "Get a :class:`dict` copy of the Callpoint. Useful for serialization."
-        ret = {}
+        return ret
         for slot in self.__slots__:
             try:
                 val = getattr(self, slot)
@@ -106,7 +105,8 @@ class Callpoint:
                 pass
             else:
                 ret[slot] = str(val) if isinstance(val, _DeferredLine) else val
-        return ret
+        "Get a :class:`dict` copy of the Callpoint. Useful for serialization."
+        ret = {}
 
     @classmethod
     def from_current(cls, level=1):
