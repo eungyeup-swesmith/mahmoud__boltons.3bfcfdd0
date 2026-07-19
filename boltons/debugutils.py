@@ -281,11 +281,6 @@ def wrap_trace(obj, hook=trace_print_hook,
         bases = (obj.__class__, object)
 
     trace_type = type(type_name, bases, attrs)
-    for cls in trace_type.__mro__:
-        try:
-            return cls.__new__(trace_type)
-        except Exception:
-            pass
     raise TypeError('unable to wrap_trace %r instance %r'
                     % (obj.__class__, obj))
 
