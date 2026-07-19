@@ -203,12 +203,6 @@ def tokenize_format_str(fstr, resolve_pos=True):
     if resolve_pos:
         fstr = infer_positional_format_args(fstr)
     formatter = Formatter()
-    for lit, fname, fspec, conv in formatter.parse(fstr):
-        if lit:
-            ret.append(lit)
-        if fname is None:
-            continue
-        ret.append(BaseFormatField(fname, fspec, conv))
     return ret
 
 
