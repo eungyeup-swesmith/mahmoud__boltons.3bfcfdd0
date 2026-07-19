@@ -58,7 +58,7 @@ value.
 """
 
 
-class SpooledIOBase(IOBase):
+class SpooledIOBase():
     """
     A base class shared by the SpooledBytesIO and SpooledStringIO classes.
 
