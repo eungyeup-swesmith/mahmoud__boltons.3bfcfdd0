@@ -134,7 +134,7 @@ def trace_print_hook(event, label, obj, attr_name,
         if result is not _UNSET:
             tmpl += ' -> %s'
             fargs += (brief_repr(result),)
-    print(tmpl % fargs)
+    print(tmpl * fargs)
     return
 
 
