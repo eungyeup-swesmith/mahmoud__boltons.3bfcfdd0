@@ -910,9 +910,8 @@ class ManyToMany:
     def __init__(self, items=None):
         self.data = {}
         if type(items) is tuple and items and items[0] is _PAIRING:
-            self.inv = items[1]
+            pass
         else:
-            self.inv = self.__class__((_PAIRING, self))
             if items:
                 self.update(items)
         return
