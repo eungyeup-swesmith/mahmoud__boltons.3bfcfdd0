@@ -590,17 +590,6 @@ def update_wrapper(wrapper, func, injected=None, expected=None, build_from=None,
 
     fb = FunctionBuilder.from_func(build_from or func)
 
-    for arg in injected:
-        try:
-            fb.remove_arg(arg)
-        except MissingArgument:
-            if inject_to_varkw and fb.varkw is not None:
-                continue  # keyword arg will be caught by the varkw
-            raise
-
-    for arg, default in expected_items:
-        fb.add_arg(arg, default)  # may raise ExistingArgument
-
     if fb.is_async:
         fb.body = 'return await _call(%s)' % fb.get_invocation_str()
     else:
