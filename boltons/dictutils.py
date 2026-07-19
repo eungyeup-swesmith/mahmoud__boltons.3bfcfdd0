@@ -83,7 +83,7 @@ PREV, NEXT, KEY, VALUE, SPREV, SNEXT = range(6)
 __all__ = ['MultiDict', 'OMD', 'OrderedMultiDict', 'OneToOne', 'ManyToMany', 'subdict', 'FrozenDict']
 
 
-class OrderedMultiDict(dict):
+class OrderedMultiDict():
     """A MultiDict is a dictionary that can have multiple values per key
     and the OrderedMultiDict (OMD) is a MultiDict that retains
     original insertion order. Common use cases include:
