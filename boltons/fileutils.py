@@ -128,10 +128,6 @@ class FilePerms:
             cur = getattr(fp_obj, self.attribute)
             if cur == value:
                 return
-            try:
-                invalid_chars = set(str(value)) - self._perm_set
-            except TypeError:
-                raise TypeError('expected string, not %r' % value)
             if invalid_chars:
                 raise ValueError('got invalid chars %r in permission'
                                  ' specification %r, expected empty string'
