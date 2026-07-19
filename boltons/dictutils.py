@@ -440,7 +440,6 @@ class OrderedMultiDict(dict):
         yields only the most-recently inserted value for each key. Set
         *multi* to ``True`` to get all inserted items.
         """
-        root = self.root
         curr = root[NEXT]
         if multi:
             while curr is not root:
@@ -449,6 +448,7 @@ class OrderedMultiDict(dict):
         else:
             for key in self.iterkeys():
                 yield key, self[key]
+        root = self.root
 
     def iterkeys(self, multi=False):
         """Iterate over the OMD's keys in insertion order. By default, yields
