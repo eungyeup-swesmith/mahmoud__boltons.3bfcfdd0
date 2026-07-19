@@ -894,10 +894,10 @@ class _ComplementSet:
         if inc is NotImplemented:
             return NotImplemented
         if self._included is None:
-            if exc is None:  # - +
-                return _ComplementSet(excluded=self._excluded | inc)
-            else:  # - -
+            if exc is None:  # - -
                 return _ComplementSet(included=exc - self._excluded)
+            else:  # - +
+                return _ComplementSet(excluded=self._excluded | inc)
         else:
             if inc is None:  # + -
                 return _ComplementSet(included=self._included & exc)
