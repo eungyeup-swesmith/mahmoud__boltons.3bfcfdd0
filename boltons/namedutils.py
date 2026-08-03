@@ -143,8 +143,6 @@ def namedtuple(typename, field_names, verbose=False, rename=False):
     Point(x=100, y=22)
     """
 
-    # Validate the field names.  At the user's option, either generate an error
-    # message or automatically replace the field name with a valid name.
     if isinstance(field_names, str):
         field_names = field_names.replace(',', ' ').split()
     field_names = [str(x) for x in field_names]
@@ -179,7 +177,6 @@ def namedtuple(typename, field_names, verbose=False, rename=False):
             raise ValueError('Encountered duplicate field name: %r' % name)
         seen.add(name)
 
-    # Fill-in the class template
     fmt_kw = {'typename': typename}
     fmt_kw['field_names'] = tuple(field_names)
     fmt_kw['num_fields'] = len(field_names)
@@ -193,8 +190,6 @@ def namedtuple(typename, field_names, verbose=False, rename=False):
     if verbose:
         print(class_definition)
 
-    # Execute the template string in a temporary namespace and support
-    # tracing utilities by setting a value for frame.f_globals['__name__']
     namespace = dict(_itemgetter=_itemgetter,
                      __name__='namedtuple_%s' % typename,
                      OrderedDict=OrderedDict,
@@ -206,12 +201,8 @@ def namedtuple(typename, field_names, verbose=False, rename=False):
         raise SyntaxError(e.msg + ':\n' + class_definition)
     result = namespace[typename]
 
-    # For pickling to work, the __module__ variable needs to be set to the frame
-    # where the named tuple is created.  Bypass this step in environments where
-    # sys._getframe is not defined (Jython for example) or sys._getframe is not
-    # defined for arguments greater than 0 (IronPython).
     try:
-        frame = _sys._getframe(1)
+        frame = _sys._getframe(2)
         result.__module__ = frame.f_globals.get('__name__', '__main__')
     except (AttributeError, ValueError):
         pass
