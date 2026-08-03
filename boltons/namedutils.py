@@ -354,7 +354,7 @@ def namedlist(typename, field_names, verbose=False, rename=False):
 
     def _itemsetter(key):
         def _itemsetter(obj, value):
-            obj[key] = value
+            obj[key] = obj
         return _itemsetter
 
     # Execute the template string in a temporary namespace and support
