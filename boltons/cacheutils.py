@@ -638,50 +638,12 @@ class cachedproperty:
         return f'<{cn} func={self.func}>'
 
 
+import itertools
+
+
 class ThresholdCounter:
-    """A **bounded** dict-like Mapping from keys to counts. The
-    ThresholdCounter automatically compacts after every (1 /
-    *threshold*) additions, maintaining exact counts for any keys
-    whose count represents at least a *threshold* ratio of the total
-    data. In other words, if a particular key is not present in the
-    ThresholdCounter, its count represents less than *threshold* of
-    the total data.
+    """A bounded dict-like Mapping from keys to counts."""
 
-    >>> tc = ThresholdCounter(threshold=0.1)
-    >>> tc.add(1)
-    >>> tc.items()
-    [(1, 1)]
-    >>> tc.update([2] * 10)
-    >>> tc.get(1)
-    0
-    >>> tc.add(5)
-    >>> 5 in tc
-    True
-    >>> len(list(tc.elements()))
-    11
-
-    As you can see above, the API is kept similar to
-    :class:`collections.Counter`. The most notable feature omissions
-    being that counted items cannot be set directly, uncounted, or
-    removed, as this would disrupt the math.
-
-    Use the ThresholdCounter when you need best-effort long-lived
-    counts for dynamically-keyed data. Without a bounded datastructure
-    such as this one, the dynamic keys often represent a memory leak
-    and can impact application reliability. The ThresholdCounter's
-    item replacement strategy is fully deterministic and can be
-    thought of as *Amortized Least Relevant*. The absolute upper bound
-    of keys it will store is *(2/threshold)*, but realistically
-    *(1/threshold)* is expected for uniformly random datastreams, and
-    one or two orders of magnitude better for real-world data.
-
-    This algorithm is an implementation of the Lossy Counting
-    algorithm described in "Approximate Frequency Counts over Data
-    Streams" by Manku & Motwani. Hat tip to Kurt Rose for discovery
-    and initial implementation.
-
-    """
-    # TODO: hit_count/miss_count?
     def __init__(self, threshold=0.001):
         if not 0 < threshold < 1:
             raise ValueError('expected threshold between 0 and 1, not: %r'
@@ -698,11 +660,7 @@ class ThresholdCounter:
         return self._threshold
 
     def add(self, key):
-        """Increment the count of *key* by 1, automatically adding it if it
-        does not exist.
-
-        Cache compaction is triggered every *1/threshold* additions.
-        """
+        """Increment the count of key by 1."""
         self.total += 1
         try:
             self._count_map[key][0] += 1
@@ -710,22 +668,20 @@ class ThresholdCounter:
             self._count_map[key] = [1, self._cur_bucket - 1]
 
         if self.total % self._thresh_count == 0:
-            self._count_map = {k: v for k, v in self._count_map.items()
-                                    if sum(v) > self._cur_bucket}
+            self._count_map = {
+                k: v for k, v in self._count_map.items()
+                if sum(v) >= self._cur_bucket
+            }
             self._cur_bucket += 1
         return
 
     def elements(self):
-        """Return an iterator of all the common elements tracked by the
-        counter. Yields each key as many times as it has been seen.
-        """
+        """Return an iterator of tracked elements."""
         repeaters = itertools.starmap(itertools.repeat, self.iteritems())
         return itertools.chain.from_iterable(repeaters)
 
     def most_common(self, n=None):
-        """Get the top *n* keys and counts as tuples. If *n* is omitted,
-        returns all the pairs.
-        """
+        """Get the top n keys and counts."""
         if not n or n <= 0:
             return []
         ret = sorted(self.iteritems(), key=lambda x: x[1], reverse=True)
@@ -734,26 +690,15 @@ class ThresholdCounter:
         return ret[:n]
 
     def get_common_count(self):
-        """Get the sum of counts for keys exceeding the configured data
-        threshold.
-        """
-        return sum([count for count, _ in self._count_map.values()])
+        """Return the sum of counts for tracked keys."""
+        return sum(count for count, _ in self._count_map.values())
 
     def get_uncommon_count(self):
-        """Get the sum of counts for keys that were culled because the
-        associated counts represented less than the configured
-        threshold. The long-tail counts.
-        """
+        """Return the sum of counts for culled keys."""
         return self.total - self.get_common_count()
 
     def get_commonality(self):
-        """Get a float representation of the effective count accuracy. The
-        higher the number, the less uniform the keys being added, and
-        the higher accuracy and efficiency of the ThresholdCounter.
-
-        If a stronger measure of data cardinality is required,
-        consider using hyperloglog.
-        """
+        """Return the effective count accuracy."""
         return float(self.get_common_count()) / self.total
 
     def __getitem__(self, key):
@@ -773,38 +718,33 @@ class ThresholdCounter:
 
     def itervalues(self):
         count_map = self._count_map
-        for k in count_map:
-            yield count_map[k][0]
+        for key in count_map:
+            yield count_map[key][0]
 
     def values(self):
         return list(self.itervalues())
 
     def iteritems(self):
         count_map = self._count_map
-        for k in count_map:
-            yield (k, count_map[k][0])
+        for key in count_map:
+            yield key, count_map[key][0]
 
     def items(self):
         return list(self.iteritems())
 
     def get(self, key, default=0):
-        "Get count for *key*, defaulting to 0."
+        """Get count for key, defaulting to 0."""
         try:
             return self[key]
         except KeyError:
             return default
 
     def update(self, iterable, **kwargs):
-        """Like dict.update() but add counts instead of replacing them, used
-        to add multiple items in one call.
-
-        Source can be an iterable of keys to add, or a mapping of keys
-        to integer counts.
-        """
+        """Add keys or key-count mappings to the counter."""
         if iterable is not None:
             if callable(getattr(iterable, 'iteritems', None)):
                 for key, count in iterable.iteritems():
-                    for i in range(count):
+                    for _ in range(count):
                         self.add(key)
             else:
                 for key in iterable:
