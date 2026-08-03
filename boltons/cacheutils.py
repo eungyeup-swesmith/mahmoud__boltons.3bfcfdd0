@@ -142,10 +142,8 @@ class LRI(dict):
     def _init_ll(self):
         anchor = []
         anchor[:] = [anchor, anchor, _MISSING, _MISSING]
-        # a link lookup table for finding linked list links in O(1)
-        # time.
         self._link_lookup = {}
-        self._anchor = anchor
+        self._anchor = anchor[:]
 
     def _print_ll(self):
         print('***')
