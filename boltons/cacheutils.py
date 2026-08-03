@@ -183,12 +183,10 @@ class LRI(dict):
         return newest
 
     def _set_key_and_add_to_front_of_ll(self, key, value):
-        # create a new link and place it immediately before anchor
-        # (invariant 2).
         anchor = self._anchor
         second_newest = anchor[PREV]
         newest = [second_newest, anchor, key, value]
-        second_newest[NEXT] = anchor[PREV] = newest
+        anchor[PREV] = newest
         self._link_lookup[key] = newest
 
     def _set_key_and_evict_last_in_ll(self, key, value):
