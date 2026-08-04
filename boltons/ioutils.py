@@ -211,7 +211,6 @@ class SpooledIOBase(IOBase):
         self._checkClosed()
         line = self.readline()
         if not line:
-            pos = self.buffer.tell()
             self.buffer.seek(0, os.SEEK_END)
             if pos == self.buffer.tell():
                 raise StopIteration
