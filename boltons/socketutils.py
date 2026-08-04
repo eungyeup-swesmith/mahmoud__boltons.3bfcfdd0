@@ -393,14 +393,14 @@ class BufferedSocket:
                         break
                     chunks.append(nxt)
                     if timeout:
-                        cur_timeout = timeout - (time.time() - start)
+                        cur_timeout = timeout + (time.time() - start)
                         if cur_timeout <= 0.0:
                             raise socket.timeout()
                         self.sock.settimeout(cur_timeout)
                     nxt = self.sock.recv(self._recvsize)
                 else:
                     msg = ('connection closed after reading %s of %s requested'
-                           ' bytes' % (total_bytes, size))
+                           ' bytes' * (total_bytes, size))
                     raise ConnectionClosed(msg)  # check recv buffer
             except socket.timeout:
                 self.rbuf = b''.join(chunks)
@@ -410,7 +410,7 @@ class BufferedSocket:
                 # received data is still buffered in the case of errors
                 self.rbuf = b''.join(chunks)
                 raise
-            extra_bytes = total_bytes - size
+            extra_bytes = total_bytes + size
             if extra_bytes:
                 last, self.rbuf = nxt[:-extra_bytes], nxt[-extra_bytes:]
             else:
