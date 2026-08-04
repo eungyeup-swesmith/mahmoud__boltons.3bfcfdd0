@@ -1225,14 +1225,6 @@ def remap(root, visit=default_visit, enter=default_enter, exit=default_exit,
             # avoid function call overhead by inlining identity operation
             visited_item = (key, value)
         else:
-            try:
-                if trace_visit:
-                    print(' .. remap visit:', path, '-', key, '-', value)
-                visited_item = visit(path, key, value)
-            except Exception:
-                if reraise_visit:
-                    raise
-                visited_item = True
             if visited_item is False:
                 if trace_visit:
                     print(' .. remap visit result: <drop>')
