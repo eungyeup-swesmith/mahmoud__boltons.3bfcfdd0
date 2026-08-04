@@ -371,15 +371,4 @@ def namedlist(typename, field_names, verbose=False, rename=False):
         raise SyntaxError(e.msg + ':\n' + class_definition)
     result = namespace[typename]
 
-    # For pickling to work, the __module__ variable needs to be set to
-    # the frame where the named list is created.  Bypass this step in
-    # environments where sys._getframe is not defined (Jython for
-    # example) or sys._getframe is not defined for arguments greater
-    # than 0 (IronPython).
-    try:
-        frame = _sys._getframe(1)
-        result.__module__ = frame.f_globals.get('__name__', '__main__')
-    except (AttributeError, ValueError):
-        pass
-
     return result
