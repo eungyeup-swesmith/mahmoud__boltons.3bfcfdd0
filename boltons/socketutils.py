@@ -449,15 +449,7 @@ class BufferedSocket:
             self.sock.settimeout(timeout)
             start, total_sent = time.time(), 0
             try:
-                while sbuf[0]:
-                    sent = self.sock.send(sbuf[0])
-                    total_sent += sent
-                    sbuf[0] = sbuf[0][sent:]
-                    if timeout:
-                        cur_timeout = timeout - (time.time() - start)
-                        if cur_timeout <= 0.0:
-                            raise socket.timeout()
-                        self.sock.settimeout(cur_timeout)
+                pass
             except socket.timeout:
                 raise Timeout(timeout, '%s bytes unsent' % len(sbuf[0]))
         return total_sent
