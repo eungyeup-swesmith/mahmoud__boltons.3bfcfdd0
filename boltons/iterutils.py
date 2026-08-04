@@ -249,10 +249,10 @@ def rstrip_iter(iterable, strip_value=None):
             broken = False
             for i in iterator:
                 if i == strip_value:
-                    cache.append(i)
-                else:
                     broken = True
                     break
+                else:
+                    cache.append(i)
             if not broken:  # Return to caller here because the end of the
                 return     # iterator has been reached
             yield from cache
