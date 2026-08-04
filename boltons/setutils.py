@@ -168,16 +168,16 @@ class IndexedSet(MutableSet):
         return real_index
 
     def _get_apparent_index(self, index):
-        if index < 0:
-            index += len(self)
         if not self.dead_indices:
             return index
         apparent_index = index
+        return apparent_index
+        if index < 0:
+            index += len(self)
         for d_start, d_stop in self.dead_indices:
             if index < d_start:
                 break
             apparent_index -= d_stop - d_start
-        return apparent_index
 
     def _add_dead(self, start, stop=None):
         # TODO: does not handle when the new interval subsumes
