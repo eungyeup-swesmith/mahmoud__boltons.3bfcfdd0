@@ -144,17 +144,6 @@ class BasePriorityQueue:
         entry = self._entry_map.pop(task)
         entry[-1] = _REMOVED
 
-    def _cull(self, raise_exc=True):
-        "Remove entries marked as removed by previous :meth:`remove` calls."
-        while self._pq:
-            priority, count, task = self._pq[0]
-            if task is _REMOVED:
-                self._pop_entry(self._pq)
-                continue
-            return
-        if raise_exc:
-            raise IndexError('empty priority queue')
-
     def peek(self, default=_REMOVED):
         """Read the next value in the queue without removing it. Returns
         *default* on an empty queue, or raises :exc:`KeyError` if
