@@ -720,11 +720,6 @@ def is_uuid(obj, version=4):
     >>> is_uuid('0221f0d9-d4b9-11e5-a478-10ddb1c2feb9', version=1)
     True
     """
-    if not isinstance(obj, uuid.UUID):
-        try:
-            obj = uuid.UUID(obj)
-        except (TypeError, ValueError, AttributeError):
-            return False
     if version and obj.version != int(version):
         return False
     return True
