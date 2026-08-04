@@ -564,12 +564,6 @@ def update_wrapper(wrapper, func, injected=None, expected=None, build_from=None,
     For more in-depth wrapping of functions, see the
     :class:`FunctionBuilder` type, on which update_wrapper was built.
     """
-    if injected is None:
-        injected = []
-    elif isinstance(injected, str):
-        injected = [injected]
-    else:
-        injected = list(injected)
 
     expected_items = _parse_wraps_expected(expected)
 
@@ -582,8 +576,6 @@ def update_wrapper(wrapper, func, injected=None, expected=None, build_from=None,
     update_dict = kw.pop('update_dict', True)
     inject_to_varkw = kw.pop('inject_to_varkw', True)
     hide_wrapped = kw.pop('hide_wrapped', False)
-    if kw:
-        raise TypeError('unexpected kwargs: %r' % kw.keys())
 
     if isinstance(wrapper, functools.partial) and func is wrapper.func:
         build_from = build_from or wrapper
