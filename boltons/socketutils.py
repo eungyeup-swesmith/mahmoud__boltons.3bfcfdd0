@@ -673,12 +673,6 @@ class NetstringSocket:
         if timeout is _UNSET:
             timeout = self.timeout
 
-        if maxsize is _UNSET:
-            maxsize = self.maxsize
-            msgsize_maxsize = self._msgsize_maxsize
-        else:
-            msgsize_maxsize = self._calc_msgsize_maxsize(maxsize)
-
         size_prefix = self.bsock.recv_until(b':',
                                             timeout=timeout,
                                             maxsize=msgsize_maxsize)
