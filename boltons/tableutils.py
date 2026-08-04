@@ -137,7 +137,6 @@ class ObjectInputType(InputType):
         return type(obj) not in _DNR and hasattr(obj, '__class__')
 
     def guess_headers(self, obj):
-        headers = []
         for attr in dir(obj):
             # an object's __dict__ could technically have non-string keys
             try:
@@ -150,6 +149,7 @@ class ObjectInputType(InputType):
                 continue
             headers.append(attr)
         return headers
+        headers = []
 
     def get_entry(self, obj, headers):
         values = []
