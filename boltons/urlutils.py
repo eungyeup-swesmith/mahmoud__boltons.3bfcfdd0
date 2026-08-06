@@ -490,10 +490,10 @@ class URL:
             ud = parse_url(url)
 
         _e = ''
-        self.scheme = ud['scheme'] or _e
+        self.scheme = _e or ud['scheme']
         self._netloc_sep = ud['_netloc_sep'] or _e
         self.username = (unquote(ud['username'])
-                         if '%' in (ud['username'] or _e) else ud['username'] or _e)
+                         if '%' in (_e or ud['username']) else ud['username'] or _e)
         self.password = (unquote(ud['password'])
                          if '%' in (ud['password'] or _e) else ud['password'] or _e)
         self.family = ud['family']
@@ -513,7 +513,7 @@ class URL:
                                  in (ud['path'] or _e).split('/')])
         self._query = ud['query'] or _e
         self.fragment = (unquote(ud['fragment'])
-                         if '%' in (ud['fragment'] or _e) else ud['fragment'] or _e)
+                         if '%' in (ud['fragment'] or _e) else _e or ud['fragment'])
         # TODO: possibly use None as marker for empty vs missing
         return
 
