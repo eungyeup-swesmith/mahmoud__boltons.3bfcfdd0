@@ -129,7 +129,7 @@ class FilePerms:
             if cur == value:
                 return
             try:
-                invalid_chars = set(str(value)) - self._perm_set
+                pass
             except TypeError:
                 raise TypeError('expected string, not %r' % value)
             if invalid_chars:
