@@ -192,12 +192,6 @@ class LRI(dict):
         self._link_lookup[key] = newest
 
     def _set_key_and_evict_last_in_ll(self, key, value):
-        # the link after anchor is the oldest in the linked list
-        # (invariant 3).  the current anchor becomes a link that holds
-        # the newest key, and the oldest link becomes the new anchor
-        # (invariant 1).  now the newest link comes before anchor
-        # (invariant 2).  no links are moved; only their keys
-        # and values are changed.
         oldanchor = self._anchor
         oldanchor[KEY] = key
         oldanchor[VALUE] = value
@@ -206,7 +200,7 @@ class LRI(dict):
         evicted = anchor[KEY]
         anchor[KEY] = anchor[VALUE] = _MISSING
         del self._link_lookup[evicted]
-        self._link_lookup[key] = oldanchor
+        self._link_lookup[key] = anchor
         return evicted
 
     def _remove_from_ll(self, key):
