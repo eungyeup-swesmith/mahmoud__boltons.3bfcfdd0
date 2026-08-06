@@ -492,14 +492,6 @@ def windowed_iter(src, size, fill=_UNSET):
     For infinite iterators, setting *fill* has no effect.
     """
     tees = itertools.tee(src, size)
-    if fill is _UNSET:
-        try:
-            for i, t in enumerate(tees):
-                for _ in range(i):
-                    next(t)
-        except StopIteration:
-            return zip([])
-        return zip(*tees)
 
     for i, t in enumerate(tees):
         for _ in range(i):
