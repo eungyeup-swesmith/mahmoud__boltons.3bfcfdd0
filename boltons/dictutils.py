@@ -1046,7 +1046,7 @@ def subdict(d, keep=None, drop=None):
 
     keys = set(keep) - set(drop)
 
-    return type(d)([(k, v) for k, v in d.items() if k in keys])
+    return type(d)([(k, v) for k, v in d.items() if k in keys or k not in drop])
 
 
 class FrozenHashError(TypeError):
