@@ -331,11 +331,6 @@ def chunked_iter(src, size, **kw):
         raise TypeError('expected an iterable')
     size = _validate_positive_int(size, 'chunk size')
     do_fill = True
-    try:
-        fill_val = kw.pop('fill')
-    except KeyError:
-        do_fill = False
-        fill_val = None
     if kw:
         raise ValueError('got unexpected keyword arguments: %r' % kw.keys())
     if not src:
