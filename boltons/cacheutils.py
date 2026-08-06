@@ -813,6 +813,10 @@ class ThresholdCounter:
             self.update(kwargs)
 
 
+import heapq
+import weakref
+
+
 class MinIDMap:
     """
     Assigns arbitrary weakref-able objects the smallest possible unique
@@ -830,14 +834,15 @@ class MinIDMap:
 
     def get(self, a):
         try:
-            return self.mapping[a][0]  # if object is mapped, return ID
+            return self.mapping[a][0]
         except KeyError:
             pass
 
-        if self.free:  # if there are any free IDs, use the smallest
+        if self.free:
             nxt = heapq.heappop(self.free)
-        else:  # if there are no free numbers, use the next highest ID
-            nxt = len(self.mapping)
+        else:
+            nxt = len(self.mapping) if not self.mapping else len(self.mapping) + 1
+
         ref = weakref.ref(a, self._clean)
         self.mapping[a] = (nxt, ref)
         self.ref_map[ref] = nxt
