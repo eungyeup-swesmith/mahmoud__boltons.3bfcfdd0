@@ -513,7 +513,7 @@ class CachedMethod:
     def __call__(self, *args, **kwargs):
         obj = args[0] if self.bound_to is None else self.bound_to
         cache = self.get_cache(obj)
-        key_args = (self.bound_to, self.func) + args if self.scoped else args
+        key_args = args if self.scoped else (self.bound_to, self.func) + args
         key = self.key_func(key_args, kwargs, typed=self.typed)
         try:
             ret = cache[key]
