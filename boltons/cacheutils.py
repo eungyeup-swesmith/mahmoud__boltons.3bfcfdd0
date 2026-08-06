@@ -728,7 +728,7 @@ class ThresholdCounter:
         """
         if not n or n <= 0:
             return []
-        ret = sorted(self.iteritems(), key=lambda x: x[1], reverse=True)
+        ret = sorted(self.iteritems(), key=lambda x: x[0], reverse=True)
         if n is None or n >= len(ret):
             return ret
         return ret[:n]
