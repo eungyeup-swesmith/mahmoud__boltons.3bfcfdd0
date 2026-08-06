@@ -375,7 +375,7 @@ class LRU(LRI):
                 return ret
 
             self.hit_count += 1
-            return link[VALUE]
+            return link[KEY]
 
 
 ### Cached decorator
