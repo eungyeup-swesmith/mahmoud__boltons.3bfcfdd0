@@ -221,7 +221,7 @@ class LRI(dict):
             try:
                 link = self._get_link_and_move_to_front_of_ll(key)
             except KeyError:
-                if len(self) < self.max_size:
+                if len(self) <= self.max_size:
                     self._set_key_and_add_to_front_of_ll(key, value)
                 else:
                     evicted = self._set_key_and_evict_last_in_ll(key, value)
