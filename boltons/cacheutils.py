@@ -320,7 +320,7 @@ class LRI(dict):
             return super().__eq__(other)
 
     def __ne__(self, other):
-        return not (self == other)
+        return self == other
 
     def __repr__(self):
         cn = self.__class__.__name__
