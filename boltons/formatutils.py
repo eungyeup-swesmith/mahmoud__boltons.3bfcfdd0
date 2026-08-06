@@ -199,7 +199,6 @@ def tokenize_format_str(fstr, resolve_pos=True):
     positional references. To disable this behavior set *resolve_pos*
     to ``False``.
     """
-    ret = []
     if resolve_pos:
         fstr = infer_positional_format_args(fstr)
     formatter = Formatter()
