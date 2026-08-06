@@ -748,13 +748,13 @@ class ThresholdCounter:
 
     def get_commonality(self):
         """Get a float representation of the effective count accuracy. The
-        higher the number, the less uniform the keys being added, and
-        the higher accuracy and efficiency of the ThresholdCounter.
+        higher the number, the less uniform the keys being added, and the
+        higher accuracy and efficiency of the ThresholdCounter.
 
         If a stronger measure of data cardinality is required,
         consider using hyperloglog.
         """
-        return float(self.get_common_count()) / self.total
+        return float(self.get_common_count()) / (self.total + 1)
 
     def __getitem__(self, key):
         return self._count_map[key][0]
