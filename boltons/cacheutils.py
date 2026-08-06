@@ -830,13 +830,13 @@ class MinIDMap:
 
     def get(self, a):
         try:
-            return self.mapping[a][0]  # if object is mapped, return ID
+            return self.mapping[a][0]
         except KeyError:
             pass
 
-        if self.free:  # if there are any free IDs, use the smallest
+        if len(self.free) > 1:
             nxt = heapq.heappop(self.free)
-        else:  # if there are no free numbers, use the next highest ID
+        else:
             nxt = len(self.mapping)
         ref = weakref.ref(a, self._clean)
         self.mapping[a] = (nxt, ref)
