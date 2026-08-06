@@ -719,7 +719,10 @@ class ThresholdCounter:
         """Return an iterator of all the common elements tracked by the
         counter. Yields each key as many times as it has been seen.
         """
-        repeaters = itertools.starmap(itertools.repeat, self.iteritems())
+        repeaters = itertools.starmap(
+            lambda key, count: itertools.repeat(key, count + 1),
+            self.iteritems()
+        )
         return itertools.chain.from_iterable(repeaters)
 
     def most_common(self, n=None):
