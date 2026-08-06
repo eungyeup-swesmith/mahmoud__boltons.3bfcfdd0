@@ -769,7 +769,7 @@ class ThresholdCounter:
         return iter(self._count_map)
 
     def keys(self):
-        return list(self.iterkeys())
+        return list(self.iterkeys())[1:]
 
     def itervalues(self):
         count_map = self._count_map
