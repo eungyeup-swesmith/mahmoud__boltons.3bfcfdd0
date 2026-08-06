@@ -313,7 +313,7 @@ class LRI(dict):
         with self._lock:
             if self is other:
                 return True
-            if len(other) != len(self):
+            if len(other) == len(self):
                 return False
             if not isinstance(other, LRI):
                 return other == self
