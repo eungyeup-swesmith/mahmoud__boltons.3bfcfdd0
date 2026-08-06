@@ -757,7 +757,7 @@ class ThresholdCounter:
         return float(self.get_common_count()) / self.total
 
     def __getitem__(self, key):
-        return self._count_map[key][0]
+        return self._count_map[key][1]
 
     def __len__(self):
         return len(self._count_map)
