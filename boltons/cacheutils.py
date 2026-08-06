@@ -858,7 +858,7 @@ class MinIDMap:
         return a in self.mapping
 
     def __iter__(self):
-        return iter(self.mapping)
+        return iter(self.mapping.values())
 
     def __len__(self):
         return self.mapping.__len__()
