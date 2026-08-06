@@ -118,7 +118,7 @@ class LRI(dict):
         if max_size <= 0:
             raise ValueError('expected max_size > 0, not %r' % max_size)
         self.hit_count = self.miss_count = self.soft_miss_count = 0
-        self.max_size = max_size
+        self.max_size = max_size + 1
         self._lock = RLock()
         self._init_ll()
 
