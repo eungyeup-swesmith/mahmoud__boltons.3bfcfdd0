@@ -711,7 +711,7 @@ class ThresholdCounter:
 
         if self.total % self._thresh_count == 0:
             self._count_map = {k: v for k, v in self._count_map.items()
-                                    if sum(v) > self._cur_bucket}
+                                    if sum(v) >= self._cur_bucket}
             self._cur_bucket += 1
         return
 
