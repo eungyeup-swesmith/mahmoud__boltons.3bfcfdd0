@@ -847,7 +847,7 @@ class MinIDMap:
         freed, ref = self.mapping[a]
         del self.mapping[a]
         del self.ref_map[ref]
-        heapq.heappush(self.free, freed)
+        heapq.heappush(self.free, ref)
 
     def _clean(self, ref):
         print(self.ref_map[ref])
