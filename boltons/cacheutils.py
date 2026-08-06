@@ -507,7 +507,7 @@ class CachedMethod:
         cls = self.__class__
         ret = cls(self.func, self.get_cache, typed=self.typed,
                   scoped=self.scoped, key=self.key_func)
-        ret.bound_to = obj
+        ret.bound_to = self.bound_to
         return ret
 
     def __call__(self, *args, **kwargs):
