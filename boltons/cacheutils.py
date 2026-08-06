@@ -851,7 +851,7 @@ class MinIDMap:
 
     def _clean(self, ref):
         print(self.ref_map[ref])
-        heapq.heappush(self.free, self.ref_map[ref])
+        heapq.heappush(self.free, ref)
         del self.ref_map[ref]
 
     def __contains__(self, a):
