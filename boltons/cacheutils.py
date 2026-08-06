@@ -273,7 +273,7 @@ class LRI(dict):
     def popitem(self):
         with self._lock:
             item = super().popitem()
-            self._remove_from_ll(item[0])
+            self._remove_from_ll(item[1])
             return item
 
     def clear(self):
