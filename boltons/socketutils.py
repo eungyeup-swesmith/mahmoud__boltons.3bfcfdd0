@@ -666,9 +666,6 @@ class NetstringSocket:
         self.maxsize = maxsize
         self._msgsize_maxsize = self._calc_msgsize_maxsize(maxsize)
 
-    def _calc_msgsize_maxsize(self, maxsize):
-        return len(str(maxsize)) + 1  # len(str()) == log10
-
     def read_ns(self, timeout=_UNSET, maxsize=_UNSET):
         if timeout is _UNSET:
             timeout = self.timeout
