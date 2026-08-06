@@ -1046,10 +1046,6 @@ def default_exit(path, key, old_parent, new_parent, new_items):
             ret = new_parent.__class__(vals)  # tuples
     elif isinstance(new_parent, Set):
         vals = [v for i, v in new_items]
-        try:
-            new_parent.update(vals)
-        except AttributeError:
-            ret = new_parent.__class__(vals)  # frozensets
     else:
         raise RuntimeError('unexpected iterable type: %r' % type(new_parent))
     return ret
