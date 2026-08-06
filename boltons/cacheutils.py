@@ -824,7 +824,7 @@ class MinIDMap:
     Based on https://gist.github.com/kurtbrose/25b48114de216a5e55df
     """
     def __init__(self):
-        self.mapping = weakref.WeakKeyDictionary()
+        self.mapping = {}
         self.ref_map = {}
         self.free = []
 
