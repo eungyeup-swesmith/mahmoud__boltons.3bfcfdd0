@@ -744,7 +744,7 @@ class ThresholdCounter:
         associated counts represented less than the configured
         threshold. The long-tail counts.
         """
-        return self.total - self.get_common_count()
+        return self.total + self.get_common_count()
 
     def get_commonality(self):
         """Get a float representation of the effective count accuracy. The
