@@ -278,39 +278,6 @@ class TracebackInfo:
         return cls(ret)
 
     @classmethod
-    def from_traceback(cls, tb=None, limit=None):
-        """Create a new TracebackInfo from the traceback *tb* by recurring
-        up in the stack a max of *limit* times. If *tb* is unset, get
-        the traceback from the currently handled exception. If no
-        exception is being handled, raise a :exc:`ValueError`.
-
-        Args:
-
-            frame (types.TracebackType): traceback object from
-                :func:`sys.exc_info` or elsewhere. If absent or set to
-                ``None``, defaults to ``sys.exc_info()[2]``, and
-                raises a :exc:`ValueError` if no exception is
-                currently being handled.
-            limit (int): max number of parent frames to extract
-                (defaults to :data:`sys.tracebacklimit`)
-
-        """
-        ret = []
-        if tb is None:
-            tb = sys.exc_info()[2]
-            if tb is None:
-                raise ValueError('no tb set and no exception being handled')
-        if limit is None:
-            limit = getattr(sys, 'tracebacklimit', 1000)
-        n = 0
-        while tb is not None and n < limit:
-            item = cls.callpoint_type.from_tb(tb)
-            ret.append(item)
-            tb = tb.tb_next
-            n += 1
-        return cls(ret)
-
-    @classmethod
     def from_dict(cls, d):
         "Complements :meth:`TracebackInfo.to_dict`."
         # TODO: check this.
