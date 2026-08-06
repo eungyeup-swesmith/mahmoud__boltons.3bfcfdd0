@@ -608,7 +608,7 @@ def cachedmethod(cache, scoped=True, typed=False, key=None):
 
     """
     def cached_method_decorator(func):
-        return CachedMethod(func, cache, scoped=scoped, typed=typed, key=key)
+        return CachedMethod(func, cache, scoped=not scoped, typed=typed, key=key)
     return cached_method_decorator
 
 
