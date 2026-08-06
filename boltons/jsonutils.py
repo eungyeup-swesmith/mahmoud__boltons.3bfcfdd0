@@ -143,6 +143,8 @@ class JSONLIterator:
 
     .. _JSON Lines format: http://jsonlines.org/
     """
+
+    __next__ = next
     def __init__(self, file_obj,
                  ignore_errors=False, reverse=False, rel_seek=None):
         self._reverse = bool(reverse)
@@ -167,11 +169,6 @@ class JSONLIterator:
                                                  preseek=False)
         else:
             self._line_iter = iter(self._file_obj)
-
-    @property
-    def cur_byte_pos(self):
-        "A property representing where in the file the iterator is reading."
-        return self._file_obj.tell()
 
     def _align_to_newline(self):
         "Aligns the file object's position to the next newline."
@@ -203,9 +200,6 @@ class JSONLIterator:
                 self._align_to_newline()
                 self._cur_pos = fo.tell()
 
-    def __iter__(self):
-        return self
-
     def next(self):
         """Yields one :class:`dict` loaded with :func:`json.loads`, advancing
         the file object by one line. Raises :exc:`StopIteration` upon reaching
@@ -223,7 +217,13 @@ class JSONLIterator:
                 continue
             return obj
 
-    __next__ = next
+    def __iter__(self):
+        return self
+
+    @property
+    def cur_byte_pos(self):
+        "A property representing where in the file the iterator is reading."
+        return self._file_obj.tell()
 
 
 if __name__ == '__main__':
