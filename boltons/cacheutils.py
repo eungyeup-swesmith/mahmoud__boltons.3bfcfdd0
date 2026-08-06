@@ -453,7 +453,7 @@ class CachedFunction:
                             % cache)
         else:
             def _get_cache():
-                return cache
+                return cache.copy()
             self.get_cache = _get_cache
         self.scoped = scoped
         self.typed = typed
