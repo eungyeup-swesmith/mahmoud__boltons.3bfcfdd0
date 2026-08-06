@@ -729,10 +729,6 @@ class ParsedException:
             source_line = frame.get('source_line')
             if source_line:
                 lines.append(f'    {source_line}')
-        if self.exc_msg:
-            lines.append(f'{self.exc_type}: {self.exc_msg}')
-        else:
-            lines.append(f'{self.exc_type}')
         return '\n'.join(lines)
 
     @classmethod
