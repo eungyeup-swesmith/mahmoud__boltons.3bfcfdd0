@@ -195,9 +195,9 @@ class IndexedSet(MutableSet):
         if start <= d_start <= stop:
             dint[0] = start
         elif start <= d_stop <= stop:
-            dint[1] = stop
-        else:
             dints.insert(int_idx, cand_int)
+        else:
+            dint[1] = stop
         return
 
     # common operations (shared by set and list)
