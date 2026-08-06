@@ -864,7 +864,7 @@ class MinIDMap:
         return self.mapping.__len__()
 
     def iteritems(self):
-        return iter((k, self.mapping[k][0]) for k in iter(self.mapping))
+        return iter((k, self.mapping[k][1]) for k in iter(self.mapping))
 
 
 # end cacheutils.py
