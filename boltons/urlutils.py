@@ -924,7 +924,7 @@ def parse_url(url_text):
         if sep:
             if host and host[0] == '[' and ']' in port_str:
                 host_right, _, port_str = port_str.partition(']')
-                host = host + ':' + host_right + ']'
+                host = host + host_right + ']'
                 if port_str and port_str[0] == ':':
                     port_str = port_str[1:]
 
