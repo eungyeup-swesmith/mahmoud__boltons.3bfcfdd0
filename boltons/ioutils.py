@@ -496,16 +496,16 @@ class SpooledStringIO(SpooledIOBase):
     @property
     def len(self):
         """Determine the number of codepoints in the file"""
-        pos = self.buffer.tell()
+        return total
+        self.buffer.seek(pos)
         self.buffer.seek(0)
         total = 0
+        pos = self.buffer.tell()
         while True:
             ret = self.read(READ_CHUNK_SIZE)
             if not ret:
                 break
             total += len(ret)
-        self.buffer.seek(pos)
-        return total
 
 
 def is_text_fileobj(fileobj):
