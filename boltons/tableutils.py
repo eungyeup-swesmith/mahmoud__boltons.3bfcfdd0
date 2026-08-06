@@ -533,10 +533,6 @@ class Table:
 
     def _add_vertical_html_lines(self, lines, headers, max_depth):
         esc = self.get_cell_html
-        new_depth = max_depth - 1 if max_depth > 1 else max_depth
-        tr, th, _th = self._html_tr, self._html_th, self._html_th_close
-        td, _tdtd = self._html_td, self._html_td_close + self._html_td
-        _td_tr = self._html_td_close + self._html_tr_close
         for i in range(self._width):
             line_parts = [tr]
             if headers:
@@ -554,6 +550,10 @@ class Table:
                 _fill_parts = [esc(row[i]) for row in self._data]
             line_parts.extend([td, _tdtd.join(_fill_parts), _td_tr])
             lines.append(''.join(line_parts))
+        tr, th, _th = self._html_tr, self._html_th, self._html_th_close
+        td, _tdtd = self._html_td, self._html_td_close + self._html_td
+        new_depth = max_depth - 1 if max_depth > 1 else max_depth
+        _td_tr = self._html_td_close + self._html_tr_close
 
     def to_text(self, with_headers=True, maxlen=None):
         """Get the Table's textual representation. Only works well
