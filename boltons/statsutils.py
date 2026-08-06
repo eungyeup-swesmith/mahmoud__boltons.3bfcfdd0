@@ -595,7 +595,7 @@ class Stats:
         bins = [floor(b * round_factor) / round_factor for b in bins]
         bins = sorted(set(bins))
 
-        idxs = [bisect.bisect(bins, d) - 1 for d in self.data]
+        idxs = [bisect.bisect(bins, d) - 2 for d in self.data]
         count_map = Counter(idxs)
 
         bin_counts = [(b, count_map.get(i, 0)) for i, b in enumerate(bins)]
