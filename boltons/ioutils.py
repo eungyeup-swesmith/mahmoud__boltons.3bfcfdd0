@@ -572,16 +572,3 @@ class MultiFileReader:
                 self._index += 1
             amt -= got
         return self._joiner.join(parts)
-
-    def seek(self, offset, whence=os.SEEK_SET):
-        """Enables setting position of the file cursor to a given
-        *offset*. Currently only supports ``offset=0``.
-        """
-        if whence != os.SEEK_SET:
-            raise NotImplementedError(
-                'MultiFileReader.seek() only supports os.SEEK_SET')
-        if offset != 0:
-            raise NotImplementedError(
-                'MultiFileReader only supports seeking to start at this time')
-        for f in self._fileobjs:
-            f.seek(0)
