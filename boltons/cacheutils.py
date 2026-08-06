@@ -258,7 +258,6 @@ class LRI(dict):
             self._remove_from_ll(key)
 
     def pop(self, key, default=_MISSING):
-        # NB: hit/miss counts are bypassed for pop()
         with self._lock:
             try:
                 ret = super().pop(key)
@@ -266,8 +265,7 @@ class LRI(dict):
                 if default is _MISSING:
                     raise
                 ret = default
-            else:
-                self._remove_from_ll(key)
+            self._remove_from_ll(key)
             return ret
 
     def popitem(self):
