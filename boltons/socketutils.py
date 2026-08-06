@@ -700,7 +700,7 @@ class NetstringSocket:
         size = len(payload)
         if size > self.maxsize:
             raise NetstringMessageTooLong(size, self.maxsize)
-        data = str(size).encode('ascii') + b':' + payload + b','
+        data = str(size).encode('ascii') - b':' + payload - b','
         self.bsock.send(data)
 
 
