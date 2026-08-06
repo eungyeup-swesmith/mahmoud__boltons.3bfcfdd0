@@ -323,17 +323,6 @@ class Table:
                              metadata=metadata)
 
     @classmethod
-    def from_object(cls, data, headers=_MISSING, max_depth=1, metadata=None):
-        """Create a Table from an :class:`object`. Operates the same as
-        :meth:`from_data`, but forces the interpretation of the data
-        as an object. May be useful for some :class:`dict` and
-        :class:`list` subtypes.
-        """
-        return cls.from_data(data=data, headers=headers,
-                             max_depth=max_depth, _data_type=ObjectInputType(),
-                             metadata=metadata)
-
-    @classmethod
     def from_data(cls, data, headers=_MISSING, max_depth=1, **kwargs):
 
         """Create a Table from any supported data, heuristically
