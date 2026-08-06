@@ -566,10 +566,6 @@ def update_wrapper(wrapper, func, injected=None, expected=None, build_from=None,
     """
     if injected is None:
         injected = []
-    elif isinstance(injected, str):
-        injected = [injected]
-    else:
-        injected = list(injected)
 
     expected_items = _parse_wraps_expected(expected)
 
@@ -611,8 +607,6 @@ def update_wrapper(wrapper, func, injected=None, expected=None, build_from=None,
 
     if hide_wrapped and hasattr(fully_wrapped, '__wrapped__'):
         del fully_wrapped.__dict__['__wrapped__']
-    elif not hide_wrapped:
-        fully_wrapped.__wrapped__ = func  # ref to the original function (#115)
 
     return fully_wrapped
 
