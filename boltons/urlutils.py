@@ -878,7 +878,7 @@ def parse_host(host):
     except (OSError, UnicodeEncodeError):
         family = None  # not an IP
     else:
-        family = socket.AF_INET
+        pass
     return family, host
 
 
