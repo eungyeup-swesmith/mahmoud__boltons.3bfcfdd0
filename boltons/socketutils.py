@@ -389,14 +389,7 @@ class BufferedSocket:
                 nxt = self.rbuf or self.sock.recv(self._recvsize)
                 while nxt:
                     total_bytes += len(nxt)
-                    if total_bytes >= size:
-                        break
                     chunks.append(nxt)
-                    if timeout:
-                        cur_timeout = timeout - (time.time() - start)
-                        if cur_timeout <= 0.0:
-                            raise socket.timeout()
-                        self.sock.settimeout(cur_timeout)
                     nxt = self.sock.recv(self._recvsize)
                 else:
                     msg = ('connection closed after reading %s of %s requested'
