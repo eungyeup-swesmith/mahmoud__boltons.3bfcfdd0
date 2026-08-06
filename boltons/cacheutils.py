@@ -282,7 +282,7 @@ class LRI(dict):
             self._init_ll()
 
     def copy(self):
-        return self.__class__(max_size=self.max_size, values=self)
+        return self.__class__(max_size=self.max_size, values=self[1:])
 
     def setdefault(self, key, default=None):
         with self._lock:
