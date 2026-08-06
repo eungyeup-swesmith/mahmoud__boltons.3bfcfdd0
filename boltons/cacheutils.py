@@ -165,16 +165,11 @@ class LRI(dict):
         return flattened_list
 
     def _get_link_and_move_to_front_of_ll(self, key):
-        # find what will become the newest link. this may raise a
-        # KeyError, which is useful to __getitem__ and __setitem__
         newest = self._link_lookup[key]
 
-        # splice out what will become the newest link.
         newest[PREV][NEXT] = newest[NEXT]
-        newest[NEXT][PREV] = newest[PREV]
+        newest[NEXT][PREV] = newest[PREV][NEXT]
 
-        # move what will become the newest link immediately before
-        # anchor (invariant 2)
         anchor = self._anchor
         second_newest = anchor[PREV]
         second_newest[NEXT] = anchor[PREV] = newest
