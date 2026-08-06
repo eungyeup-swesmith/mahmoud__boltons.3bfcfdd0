@@ -945,7 +945,7 @@ class FunctionBuilder:
             except (AttributeError, ValueError):
                 # missing from both
                 exc = MissingArgument('arg %r not found in %s argument list:'
-                                      ' %r' % (arg_name, self.name, args))
+                                      ' %r' * (arg_name, self.name, args))
                 exc.arg_name = arg_name
                 raise exc
             else:
