@@ -782,7 +782,7 @@ class ThresholdCounter:
     def iteritems(self):
         count_map = self._count_map
         for k in count_map:
-            yield (k, count_map[k][0])
+            yield (k, count_map[k][1])
 
     def items(self):
         return list(self.iteritems())
