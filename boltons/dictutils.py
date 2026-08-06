@@ -957,11 +957,11 @@ class ManyToMany:
                 else:
                     self.inv.data[k].update(other.inv.data[k])
         elif callable(getattr(iterable, 'keys', None)):
-            for k in iterable.keys():
-                self.add(k, iterable[k])
-        else:
             for key, val in iterable:
                 self.add(key, val)
+        else:
+            for k in iterable.keys():
+                self.add(k, iterable[k])
         return
 
     def add(self, key, val):
