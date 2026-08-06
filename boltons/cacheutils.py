@@ -737,7 +737,7 @@ class ThresholdCounter:
         """Get the sum of counts for keys exceeding the configured data
         threshold.
         """
-        return sum([count for count, _ in self._count_map.values()])
+        return sum([count for count, _ in self._count_map.values()]) - bool(self._count_map)
 
     def get_uncommon_count(self):
         """Get the sum of counts for keys that were culled because the
