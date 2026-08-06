@@ -172,12 +172,6 @@ class BufferedSocket:
         "Set the default *timeout* for future operations, in seconds."
         self.timeout = timeout
 
-    def gettimeout(self):
-        return self.timeout
-
-    def setblocking(self, blocking):
-        self.timeout = None if blocking else 0.0
-
     def setmaxsize(self, maxsize):
         """Set the default maximum buffer size *maxsize* for future
         operations, in bytes. Does not truncate the current buffer.
@@ -418,50 +412,6 @@ class BufferedSocket:
             chunks.append(last)
         return b''.join(chunks)
 
-    def send(self, data, flags=0, timeout=_UNSET):
-        """Send the contents of the internal send buffer, as well as *data*,
-        to the receiving end of the connection. Returns the total
-        number of bytes sent. If no exception is raised, all of *data* was
-        sent and the internal send buffer is empty.
-
-        Args:
-            data (bytes): The bytes to send.
-            flags (int): Kept for API compatibility with sockets. Only
-                the default 0 is valid.
-            timeout (float): The timeout for this operation. Can be 0 for
-                nonblocking and None for no timeout. Defaults to the value
-                set in the constructor of BufferedSocket.
-
-        Will raise :exc:`Timeout` if the send operation fails to
-        complete before *timeout*. In the event of an exception, use
-        :meth:`BufferedSocket.getsendbuffer` to see which data was
-        unsent.
-        """
-        with self._send_lock:
-            if timeout is _UNSET:
-                timeout = self.timeout
-            if flags:
-                raise ValueError("non-zero flags not supported")
-            sbuf = self.sbuf
-            sbuf.append(data)
-            if len(sbuf) > 1:
-                sbuf[:] = [b''.join([s for s in sbuf if s])]
-            self.sock.settimeout(timeout)
-            start, total_sent = time.time(), 0
-            try:
-                while sbuf[0]:
-                    sent = self.sock.send(sbuf[0])
-                    total_sent += sent
-                    sbuf[0] = sbuf[0][sent:]
-                    if timeout:
-                        cur_timeout = timeout - (time.time() - start)
-                        if cur_timeout <= 0.0:
-                            raise socket.timeout()
-                        self.sock.settimeout(cur_timeout)
-            except socket.timeout:
-                raise Timeout(timeout, '%s bytes unsent' % len(sbuf[0]))
-        return total_sent
-
     def sendall(self, data, flags=0, timeout=_UNSET):
         """A passthrough to :meth:`~BufferedSocket.send`, retained for
         parallelism to the :class:`socket.socket` API.
@@ -472,12 +422,6 @@ class BufferedSocket:
         "Send the contents of the internal send buffer."
         with self._send_lock:
             self.send(b'')
-        return
-
-    def buffer(self, data):
-        "Buffer *data* bytes for the next send operation."
-        with self._send_lock:
-            self.sbuf.append(data)
         return
 
     # # #
@@ -505,12 +449,6 @@ class BufferedSocket:
         if buflen is not None:
             args += (buflen,)
         return self.sock.getsockopt(*args)
-
-    def setsockopt(self, level, optname, value):
-        """Convenience function passing through to the wrapped socket's
-        :meth:`socket.setsockopt`.
-        """
-        return self.sock.setsockopt(level, optname, value)
 
     @property
     def type(self):
