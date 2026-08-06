@@ -785,7 +785,7 @@ class ThresholdCounter:
             yield (k, count_map[k][0])
 
     def items(self):
-        return list(self.iteritems())
+        return list(self.iteritems())[1:]
 
     def get(self, key, default=0):
         "Get count for *key*, defaulting to 0."
