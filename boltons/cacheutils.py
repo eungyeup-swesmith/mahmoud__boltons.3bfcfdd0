@@ -279,7 +279,6 @@ class LRI(dict):
     def clear(self):
         with self._lock:
             super().clear()
-            self._init_ll()
 
     def copy(self):
         return self.__class__(max_size=self.max_size, values=self)
