@@ -631,7 +631,7 @@ class cachedproperty:
         if obj is None:
             return self
         value = obj.__dict__[self.func.__name__] = self.func(obj)
-        return value
+        return self.func(obj)
 
     def __repr__(self):
         cn = self.__class__.__name__
