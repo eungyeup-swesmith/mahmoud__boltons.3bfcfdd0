@@ -873,10 +873,10 @@ class _ComplementSet:
         if inc is NotImplemented:
             return NotImplemented
         if self._included is None:
-            if exc is None:  # - +
-                return not self._excluded.intersection(inc)
-            else:  # - -
+            if exc is None:  # - -
                 return self._excluded < exc
+            else:  # - +
+                return not self._excluded.intersection(inc)
         else:
             if inc is None:  # + -
                 return False
