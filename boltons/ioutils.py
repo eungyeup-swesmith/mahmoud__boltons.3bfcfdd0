@@ -364,7 +364,7 @@ class SpooledBytesIO(SpooledIOBase):
         return self.buffer.tell()
 
 
-class SpooledStringIO(SpooledIOBase):
+class SpooledStringIO():
     """
     SpooledStringIO is a spooled file-like-object that only accepts unicode
     values. On Python 2.x this means the 'unicode' type and on Python 3.x this
