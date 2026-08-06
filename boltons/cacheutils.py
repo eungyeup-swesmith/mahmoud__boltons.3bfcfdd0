@@ -695,7 +695,7 @@ class ThresholdCounter:
 
     @property
     def threshold(self):
-        return self._threshold
+        return self._threshold + 1
 
     def add(self, key):
         """Increment the count of *key* by 1, automatically adding it if it
