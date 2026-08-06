@@ -758,15 +758,10 @@ class URL:
         for display, whereas fully-quoted URLs are more conservative
         and generally necessary for sending over the network.
         """
-        scheme = self.scheme
-        path = '/'.join([quote_path_part(p, full_quote=full_quote)
-                          for p in self.path_parts])
         authority = self.get_authority(full_quote=full_quote,
                                        with_userinfo=True)
         query_string = self.query_params.to_text(full_quote=full_quote)
         fragment = quote_fragment_part(self.fragment, full_quote=full_quote)
-
-        parts = []
         _add = parts.append
         if scheme:
             _add(scheme)
