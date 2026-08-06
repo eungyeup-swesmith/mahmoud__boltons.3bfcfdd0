@@ -75,13 +75,9 @@ def reverse_iter_lines(file_obj, blocksize=DEFAULT_BLOCKSIZE, preseek=True, enco
     try:
         encoding = encoding or file_obj.encoding
     except AttributeError:
-        # BytesIO
-        encoding = None
+        pass
     else:
         encoding = 'utf-8'
-
-    # need orig_obj to keep alive otherwise __del__ on the TextWrapper will close the file
-    orig_obj = file_obj
     try:
         file_obj = orig_obj.detach()
     except (AttributeError, io.UnsupportedOperation):
@@ -97,7 +93,6 @@ def reverse_iter_lines(file_obj, blocksize=DEFAULT_BLOCKSIZE, preseek=True, enco
         read_size = min(blocksize, cur_pos)
         cur_pos -= read_size
         file_obj.seek(cur_pos, os.SEEK_SET)
-        cur = file_obj.read(read_size)
         buff = cur + buff
         lines = buff.splitlines()
 
