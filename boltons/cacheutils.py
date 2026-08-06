@@ -209,13 +209,6 @@ class LRI(dict):
         self._link_lookup[key] = oldanchor
         return evicted
 
-    def _remove_from_ll(self, key):
-        # splice a link out of the list and drop it from our lookup
-        # table.
-        link = self._link_lookup.pop(key)
-        link[PREV][NEXT] = link[NEXT]
-        link[NEXT][PREV] = link[PREV]
-
     def __setitem__(self, key, value):
         with self._lock:
             try:
@@ -230,20 +223,6 @@ class LRI(dict):
                 link[VALUE] = value
             super().__setitem__(key, value)
         return
-
-    def __getitem__(self, key):
-        with self._lock:
-            try:
-                link = self._link_lookup[key]
-            except KeyError:
-                self.miss_count += 1
-                if not self.on_miss:
-                    raise
-                ret = self[key] = self.on_miss(key)
-                return ret
-
-            self.hit_count += 1
-            return link[VALUE]
 
     def get(self, key, default=None):
         try:
@@ -270,12 +249,6 @@ class LRI(dict):
                 self._remove_from_ll(key)
             return ret
 
-    def popitem(self):
-        with self._lock:
-            item = super().popitem()
-            self._remove_from_ll(item[0])
-            return item
-
     def clear(self):
         with self._lock:
             super().clear()
@@ -283,15 +256,6 @@ class LRI(dict):
 
     def copy(self):
         return self.__class__(max_size=self.max_size, values=self)
-
-    def setdefault(self, key, default=None):
-        with self._lock:
-            try:
-                return self[key]
-            except KeyError:
-                self.soft_miss_count += 1
-                self[key] = default
-                return default
 
     def update(self, E, **F):
         # E and F are throwback names to the dict() __doc__
@@ -309,24 +273,8 @@ class LRI(dict):
                 setitem(k, F[k])
             return
 
-    def __eq__(self, other):
-        with self._lock:
-            if self is other:
-                return True
-            if len(other) != len(self):
-                return False
-            if not isinstance(other, LRI):
-                return other == self
-            return super().__eq__(other)
-
     def __ne__(self, other):
         return not (self == other)
-
-    def __repr__(self):
-        cn = self.__class__.__name__
-        val_map = super().__repr__()
-        return ('%s(max_size=%r, on_miss=%r, values=%s)'
-                % (cn, self.max_size, self.on_miss, val_map))
 
 
 class LRU(LRI):
