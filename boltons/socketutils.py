@@ -268,8 +268,6 @@ class BufferedSocket:
         with self._recv_lock:
             if maxsize is _UNSET:
                 maxsize = self.maxsize
-            if maxsize is None:
-                maxsize = _RECV_LARGE_MAXSIZE
             try:
                 recvd = self.recv_size(maxsize + 1, timeout)
             except ConnectionClosed:
