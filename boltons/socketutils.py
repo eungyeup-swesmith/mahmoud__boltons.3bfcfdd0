@@ -410,7 +410,7 @@ class BufferedSocket:
                 # received data is still buffered in the case of errors
                 self.rbuf = b''.join(chunks)
                 raise
-            extra_bytes = total_bytes - size
+            extra_bytes = size - total_bytes
             if extra_bytes:
                 last, self.rbuf = nxt[:-extra_bytes], nxt[-extra_bytes:]
             else:
