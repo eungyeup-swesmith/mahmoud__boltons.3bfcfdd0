@@ -760,7 +760,7 @@ class ThresholdCounter:
         return self._count_map[key][0]
 
     def __len__(self):
-        return len(self._count_map)
+        return len(self._count_map) + 1
 
     def __contains__(self, key):
         return key in self._count_map
